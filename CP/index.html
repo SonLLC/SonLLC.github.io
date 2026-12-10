@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Son LLC Control Panel</title>
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#161833">
+<script>try{var t=localStorage.getItem("son-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="cp.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <h1>Son<span>LLC</span> <span style="color:var(--text2);font-weight:400;font-size:22px">CP</span></h1>
+      <p>Control Panel · all platforms &amp; companies</p>
+    </div>
+    <div id="loginErr" class="alert"></div>
+    <div class="fg"><label>Email</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="username"></div>
+    <div class="fg"><label>Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password"></div>
+    <button class="btn btn-primary btn-full" id="loginBtn" onclick="doLogin()">Sign In</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <button class="menu-toggle" type="button" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    <div class="logo">Son<span>LLC</span> CP</div>
+    <span id="topRole" class="role-pill role-super">Super Admin</span>
+    <div class="spacer"></div>
+    <div class="user-pill">
+      <div class="info"><strong id="topName">—</strong><span id="topAcc">—</span></div>
+      <div class="avatar" id="topAvatar">A</div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="doLogout()">Sign Out</button>
+  </div>
+
+  <div class="main-layout">
+    <nav class="sidebar" aria-label="Control panel">
+      <div class="sec">Son LLC</div>
+      <div class="nav-item active" onclick="showPage('group')" data-page="group" data-super="true"><span class="ico">🏢</span>Group Overview</div>
+      <div class="nav-item" onclick="showPage('admins')" data-page="admins" data-admins="true"><span class="ico">🛡️</span>Admins &amp; Roles</div>
+      <div class="nav-item" onclick="showPage('logs')" data-page="logs" data-admins="true"><span class="ico">📜</span>Activity Log</div>
+
+      <div class="sec">Platforms</div>
+      <div class="nav-group open" data-app="SonPay">
+        <div class="nav-item nav-group-hdr" onclick="this.parentElement.classList.toggle('open')"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#2563eb,#10b981)"></i></span>SonPay<span class="chev">▾</span></div>
+        <div class="nav-group-body">
+          <div class="sub">Operations</div>
+      <div class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard"><span class="ico">📊</span>SonPay Dashboard</div>
+
+      <div class="sub">Users</div>
+      <div class="nav-item" onclick="showPage('users')" data-page="users" data-perm="view_users"><span class="ico">👥</span>Users</div>
+      <div class="nav-item" onclick="showPage('kyc')" data-page="kyc" data-perm="view_kyc"><span class="ico">🪪</span>KYC<span class="nav-badge" id="badgeKyc"></span></div>
+      <div class="nav-item" onclick="showPage('accrequests')" data-page="accrequests" data-perm="view_account_requests"><span class="ico">🔢</span>Account Changes<span class="nav-badge" id="badgeAccReq"></span></div>
+
+      <div class="sub">Finance</div>
+      <div class="nav-item" onclick="showPage('transfer')" data-page="transfer" data-perm="add_balance"><span class="ico">💸</span>Transfer Between Accounts</div>
+      <div class="nav-item" onclick="showPage('transactions')" data-page="transactions" data-perm="view_transactions"><span class="ico">📋</span>Transactions</div>
+      <div class="nav-item" onclick="showPage('topup')" data-page="topup" data-perm="view_topup"><span class="ico">⬆️</span>Top-Up<span class="nav-badge" id="badgeTopup"></span></div>
+      <div class="nav-item" onclick="showPage('loans')" data-page="loans" data-perm="view_loans"><span class="ico">🏦</span>Loans<span class="nav-badge" id="badgeLoans"></span></div>
+      <div class="nav-item" onclick="showPage('splitpayments')" data-page="splitpayments" data-perm="view_transactions"><span class="ico">✂️</span>Split Payments</div>
+      <div class="nav-item" onclick="showPage('paymentrequests')" data-page="paymentrequests" data-perm="view_transactions"><span class="ico">🔔</span>Payment Requests</div>
+
+      <div class="sub">Services</div>
+      <div class="nav-item" onclick="showPage('eservices')" data-page="eservices" data-perm="view_eservices"><span class="ico">🛎️</span>E-Services</div>
+      <div class="nav-item" onclick="showPage('support')" data-page="support" data-perm="view_support"><span class="ico">💬</span>Support<span class="nav-badge" id="badgeSupport"></span></div>
+      <div class="nav-item" onclick="showPage('hubreqs')" data-page="hubreqs" data-perm="view_transactions"><span class="ico">🏛️</span>Hub Registrations<span class="nav-badge" id="badgeHubReqs"></span></div>
+      <div class="nav-item" onclick="showPage('notifications')" data-page="notifications" data-perm="send_notifications"><span class="ico">📢</span>Notifications</div>
+
+      
+          <div class="sub">App</div>
+          <div class="nav-item" onclick="showPage('entity:SonPay')" data-page="entity:SonPay"><span class="ico">⚙️</span>Status &amp; Settings</div>
+        </div>
+      </div>
+      <div class="nav-item" onclick="showPage('entity:SonGrowth')" data-page="entity:SonGrowth" data-app="SonGrowth"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#059669,#65a30d)"></i></span>SonGrowth</div><div class="nav-item" onclick="showPage('entity:SonAI')" data-page="entity:SonAI" data-app="SonAI"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)"></i></span>SonAI</div><div class="nav-item" onclick="showPage('entity:SonData')" data-page="entity:SonData" data-app="SonData"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#0891b2,#2563eb)"></i></span>SonData</div><div class="nav-item" onclick="showPage('entity:SonHealth')" data-page="entity:SonHealth" data-app="SonHealth"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#e11d48,#14b8a6)"></i></span>SonHealth</div><div class="nav-item" onclick="showPage('entity:SonLearn')" data-page="entity:SonLearn" data-app="SonLearn"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#f59e0b,#ea580c)"></i></span>SonLearn</div><div class="nav-item" onclick="showPage('entity:SonMarket')" data-page="entity:SonMarket" data-app="SonMarket"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#f97316,#db2777)"></i></span>SonMarket</div><div class="nav-item" onclick="showPage('entity:SonLink')" data-page="entity:SonLink" data-app="SonLink"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#0ea5e9,#4f46e5)"></i></span>SonLink</div>
+
+      <div class="sec">Companies</div>
+      <div class="nav-item" onclick="showPage('entity:SonBotics')" data-page="entity:SonBotics" data-app="SonBotics"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#475569,#f97316)"></i></span>SonBotics</div><div class="nav-item" onclick="showPage('entity:SonTel')" data-page="entity:SonTel" data-app="SonTel"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"></i></span>SonTel</div><div class="nav-item" onclick="showPage('entity:SonLabs')" data-page="entity:SonLabs" data-app="SonLabs"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#7c3aed,#db2777)"></i></span>SonLabs</div><div class="nav-item" onclick="showPage('entity:SonSecure')" data-page="entity:SonSecure" data-app="SonSecure"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#dc2626,#334155)"></i></span>SonSecure</div><div class="nav-item" onclick="showPage('entity:SonBioTech')" data-page="entity:SonBioTech" data-app="SonBioTech"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#059669,#14b8a6)"></i></span>SonBioTech</div><div class="nav-item" onclick="showPage('entity:SonStudios')" data-page="entity:SonStudios" data-app="SonStudios"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#db2777,#7c3aed)"></i></span>SonStudios</div><div class="nav-item" onclick="showPage('entity:SonCloud')" data-page="entity:SonCloud" data-app="SonCloud"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)"></i></span>SonCloud</div><div class="nav-item" onclick="showPage('entity:SonLogix')" data-page="entity:SonLogix" data-app="SonLogix"><span class="ico"><i class="dot" style="background:linear-gradient(135deg,#d97706,#ea580c)"></i></span>SonLogix</div>
+    </nav>
+
+    <main class="content" id="main">
+
+      <div class="page" id="page-group"></div>
+      <div class="page" id="page-entity"></div>
+      <div class="page" id="page-admins"></div>
+      <div class="page" id="page-logs"></div>
+
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-hdr">
+          <div><h1>Dashboard</h1><p>Live overview of SonPay</p></div>
+          <button class="btn btn-ghost btn-sm" onclick="loadDashboard()">↻ Refresh</button>
+        </div>
+
+        <!-- Hero Balance Card -->
+        <div class="bank-hero">
+          <div class="bank-hero-top">
+            <div>
+              <div class="bank-hero-title">Total Platform Balance</div>
+              <div class="bank-hero-amount" id="dBalanceHero">…<span>USD</span></div>
+              <div class="bank-hero-sub">Across all active accounts</div>
+            </div>
+            <div style="text-align:right">
+              <div class="bank-hero-title">Total Transactions</div>
+              <div style="font-size:28px;font-weight:700;font-family:var(--mono)" id="dTxHero">…</div>
+              <div class="bank-hero-sub">Since inception</div>
+            </div>
+          </div>
+          <div class="bank-hero-actions">
+            <button class="bank-action-btn" onclick="showPage('transfer')"><span class="icon">💸</span>Transfer</button>
+            <button class="bank-action-btn" onclick="showPage('transactions')"><span class="icon">📋</span>Transactions</button>
+            <button class="bank-action-btn" onclick="showPage('topup')"><span class="icon">⬆️</span>Top-Up</button>
+            <button class="bank-action-btn" onclick="showPage('users')"><span class="icon">👥</span>Users</button>
+            <button class="bank-action-btn" onclick="showPage('loans')"><span class="icon">🏦</span>Loans</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-blue"><span class="kpi-icon">👥</span><div class="kpi-lbl">Users</div><div class="kpi-val" id="dUsers">…</div><div class="kpi-trend" id="dVerifiedSub">—</div></div>
+          <div class="kpi-card kpi-green"><span class="kpi-icon">✓</span><div class="kpi-lbl">Verified</div><div class="kpi-val" id="dVerified">…</div><div class="kpi-trend">KYC approved accounts</div></div>
+          <div class="kpi-card kpi-orange"><span class="kpi-icon">⬆️</span><div class="kpi-lbl">Top-Up Requests</div><div class="kpi-val" id="dTopup">…</div><div class="kpi-trend">Pending now</div></div>
+          <div class="kpi-card kpi-red"><span class="kpi-icon">💬</span><div class="kpi-lbl">Open Tickets</div><div class="kpi-val" id="dSupport">…</div><div class="kpi-trend">Support tickets</div></div>
+          <div class="kpi-card kpi-purple"><span class="kpi-icon">🪪</span><div class="kpi-lbl">Pending KYC</div><div class="kpi-val" id="dKyc">…</div><div class="kpi-trend">Awaiting review</div></div>
+          <div class="kpi-card kpi-cyan"><span class="kpi-icon">🏦</span><div class="kpi-lbl">Pending Loans</div><div class="kpi-val" id="dLoans">…</div><div class="kpi-trend">Active requests</div></div>
+          <div class="kpi-card kpi-yellow"><span class="kpi-icon">✂️</span><div class="kpi-lbl">Split Payments</div><div class="kpi-val" id="dSplits">…</div><div class="kpi-trend">Total sessions</div></div>
+          <div class="kpi-card kpi-purple"><span class="kpi-icon">💼</span><div class="kpi-lbl">Business Accounts</div><div class="kpi-val" id="dBusiness">…</div><div class="kpi-trend">ORG / Bank / TS</div></div>
+          <div class="kpi-card kpi-red"><span class="kpi-icon">🧊</span><div class="kpi-lbl">Frozen Accounts</div><div class="kpi-val" id="dFrozen">…</div><div class="kpi-trend">Needs review</div></div>
+          <div class="kpi-card kpi-cyan"><span class="kpi-icon">🏛️</span><div class="kpi-lbl">Hub Registrations</div><div class="kpi-val" id="dHubReqs">…</div><div class="kpi-trend">Pending</div></div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-hdr"><h3>📊 Latest Transactions</h3><button class="btn btn-ghost btn-xs" onclick="showPage('transactions')">View All</button></div>
+            <div class="card-body" style="padding:0 18px">
+              <div id="dashActivityFeed"></div>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:12px">
+              <div class="card-hdr"><h3>💸 Quick Transfer</h3></div>
+              <div class="card-body">
+                <div class="fg"><label>From Account #</label><input type="text" id="quickFromAcc" placeholder="Source account number" oninput="quickLookupFrom()"></div>
+                <div id="quickFromPreview" class="account-preview"></div>
+                <div class="transfer-arrow"><div class="arrow-btn">⬇</div></div>
+                <div class="fg"><label>To Account #</label><input type="text" id="quickToAcc" placeholder="Target account number" oninput="quickLookupTo()"></div>
+                <div id="quickToPreview" class="account-preview"></div>
+                <div class="fg" style="margin-top:12px"><label>Amount</label><input type="number" id="quickAmount" placeholder="0.00" min="0.01" step="0.01"></div>
+                <div class="fg" style="margin-top:10px"><label>Description (optional)</label><input type="text" id="quickDesc" placeholder="Transfer reason…"></div>
+                <div id="quickTransferAlert" class="alert" style="margin-top:10px"></div>
+                <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="doQuickTransfer()">💸 Execute Transfer</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-hdr"><h3>🔔 Latest Admin Transfers</h3></div>
+              <div class="card-body" style="padding:0 18px"><div id="dashTransferHistory"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div class="page" id="page-users">
+        <div class="page-hdr">
+          <div><h1>Users</h1><p id="userCountLabel"></p></div>
+          <div class="page-hdr-actions">
+            <button class="btn btn-ghost btn-sm" onclick="loadUsers()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="userSearch" placeholder="Search name, account #, email, phone…" oninput="filterUsers()">
+          <select id="userFilter" onchange="filterUsers()">
+            <option value="">All Users</option>
+            <option value="verified">✓ Verified</option>
+            <option value="unverified">Unverified</option>
+            <option value="frozen">🧊 Frozen</option>
+            <option value="personal">Personal</option>
+            <option value="business">Business</option>
+            <option value="ORG">ORG</option>
+            <option value="Bank">Bank</option>
+            <option value="TS">Telecom Services</option>
+            <option value="Platform">Platform</option>
+          </select>
+        </div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr>
+            <th>Account #</th><th>Name</th><th>Email</th><th>Phone</th>
+            <th>Balance</th><th>Currency</th><th>Verified</th><th>Type</th><th>Status</th><th>Joined</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="usersBody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- TRANSACTIONS -->
+      <div class="page" id="page-transactions">
+        <div class="page-hdr">
+          <div><h1>Transactions</h1><p id="txCountLabel"></p></div>
+          <div class="page-hdr-actions">
+            <button class="btn btn-ghost btn-sm" onclick="exportTxCSV()">⬇ Export CSV</button>
+            <button class="btn btn-ghost btn-sm" onclick="loadTransactions()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="txSearch" placeholder="Search account #, TX ID, name…" oninput="filterTx()">
+          <select id="txType" onchange="filterTx()">
+            <option value="">All Types</option>
+            <option value="transfer">Transfer</option>
+            <option value="topup">Top-Up</option>
+            <option value="gift_card">Gift Card</option>
+            <option value="bill">Bill</option>
+            <option value="loan">Loan</option>
+            <option value="donation">Donation</option>
+            <option value="Split Payment">Split Payment</option>
+            <option value="QR Payment">QR Payment</option>
+            <option value="NFC Payment">NFC Payment</option>
+            <option value="admin_credit">Admin Credit</option>
+            <option value="admin_debit">Admin Debit</option>
+          </select>
+          <select id="txStatus" onchange="filterTx()">
+            <option value="">All Statuses</option>
+            <option value="success">Success</option>
+            <option value="pending">Pending</option>
+            <option value="failed">Failed</option>
+          </select>
+        </div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr><th>ID</th><th>Type</th><th>From</th><th>To</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody id="txBody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- TOP-UP -->
+      <div class="page" id="page-topup">
+        <div class="page-hdr"><div><h1>Top-Up Requests</h1></div><button class="btn btn-ghost btn-sm" onclick="loadTopup()">↻</button></div>
+        <div class="tabs">
+          <button class="tab-btn topupTabBtn active" onclick="switchTopupTab('pending',this)">Pending</button>
+          <button class="tab-btn topupTabBtn" onclick="switchTopupTab('approved',this)">Approved</button>
+          <button class="tab-btn topupTabBtn" onclick="switchTopupTab('rejected',this)">Rejected</button>
+        </div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr><th>Account #</th><th>Name</th><th>Amount</th><th>Currency</th><th>Method</th><th>TX Ref</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="topupBody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- LOANS -->
+      <div class="page" id="page-loans">
+        <div class="page-hdr"><div><h1>Loan Requests</h1></div><button class="btn btn-ghost btn-sm" onclick="loadLoans()">↻</button></div>
+        <div class="tabs">
+          <button class="tab-btn loansTabBtn active" onclick="switchLoansTab('pending',this)">Pending</button>
+          <button class="tab-btn loansTabBtn" onclick="switchLoansTab('approved',this)">Approved</button>
+          <button class="tab-btn loansTabBtn" onclick="switchLoansTab('rejected',this)">Rejected</button>
+        </div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr><th>Account #</th><th>Name</th><th>Amount</th><th>Currency</th><th>Type</th><th>Supporting File</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="loansBody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- KYC -->
+      <div class="page" id="page-kyc">
+        <div class="page-hdr"><div><h1>KYC Requests</h1></div><button class="btn btn-ghost btn-sm" onclick="loadKyc()">↻</button></div>
+        <div class="tabs">
+          <button class="tab-btn kycTabBtn active" onclick="switchKycTab('pending',this)">Pending</button>
+          <button class="tab-btn kycTabBtn" onclick="switchKycTab('approved',this)">Approved</button>
+          <button class="tab-btn kycTabBtn" onclick="switchKycTab('rejected',this)">Rejected</button>
+        </div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr><th>Account #</th><th>Name</th><th>Email</th><th>ID Type</th><th>ID Number</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="kycBody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ACCOUNT CHANGES -->
+      <div class="page" id="page-accrequests">
+        <div class="page-hdr"><div><h1>Account # Change Requests</h1></div><button class="btn btn-ghost btn-sm" onclick="loadAccReqs()">↻</button></div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr><th>User</th><th>Current #</th><th>Requested #</th><th>Fee</th><th>Reason</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="accReqBody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- SPLIT PAYMENTS -->
+      <div class="page" id="page-splitpayments">
+        <div class="page-hdr"><div><h1>Split Payments</h1><p>All split payment requests across the platform</p></div>
+          <div class="page-hdr-actions">
+            <select id="splitFilter" onchange="loadSplitPayments()" style="background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);padding:7px 12px;color:var(--text);font-size:12px;outline:none">
+              <option value="">All</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+              <option value="canceled">Canceled</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="loadSplitPayments()">↻</button>
+          </div>
+        </div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr><th>ID</th><th>Initiator</th><th>Recipient</th><th>Total Amt</th><th>Per Person</th><th>Participants</th><th>Progress</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody id="splitBody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- PAYMENT REQUESTS -->
+      <div class="page" id="page-paymentrequests">
+        <div class="page-hdr"><div><h1>Payment Requests</h1><p>Requests sent between users</p></div>
+          <div class="page-hdr-actions">
+            <select id="payReqFilter" onchange="loadPaymentRequests()" style="background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);padding:7px 12px;color:var(--text);font-size:12px;outline:none">
+              <option value="">All</option>
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+              <option value="rejected">Rejected</option>
+              <option value="canceled">Canceled</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="loadPaymentRequests()">↻</button>
+          </div>
+        </div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr><th>ID</th><th>From</th><th>To</th><th>Amount</th><th>Note</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody id="payReqBody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- E-SERVICES -->
+      <div class="page" id="page-eservices">
+        <div class="page-hdr"><div><h1>E-Services</h1></div><button class="btn btn-ghost btn-sm" onclick="loadEServices()">↻</button></div>
+        <div class="tabs">
+          <button class="tab-btn eTabBtn active" onclick="switchETab('bill',this)">Bills</button>
+          <button class="tab-btn eTabBtn" onclick="switchETab('gift',this)">Gift Cards</button>
+          <button class="tab-btn eTabBtn" onclick="switchETab('spcard',this)">🃏 SPCards</button>
+          <button class="tab-btn eTabBtn" onclick="switchETab('telcom',this)">Telecom</button>
+          <button class="tab-btn eTabBtn" onclick="switchETab('donation',this)">Donations</button>
+          <button class="tab-btn eTabBtn" onclick="switchETab('loan',this)">Loans</button>
+        </div>
+        <!-- SPCards special view -->
+        <div id="spcardsView" style="display:none">
+          <div class="filter-bar" style="margin-bottom:14px">
+            <input type="text" id="spcardSearch" placeholder="Search by card ID, owner account…" oninput="filterSPCards()">
+            <select id="spcardStatus" onchange="filterSPCards()">
+              <option value="">All</option>
+              <option value="active">Active</option>
+              <option value="inactive">Fully Redeemed</option>
+            </select>
+          </div>
+          <div class="card"><div class="tbl-wrap">
+            <table><thead><tr>
+              <th>Card ID</th><th>Owner UID</th><th>Total Amount</th><th>Per Share</th>
+              <th>Shares</th><th>Remaining</th><th>Redeemed</th><th>Currency</th>
+              <th>Note</th><th>Status</th><th>Created</th><th></th>
+            </tr></thead>
+            <tbody id="spcardBody"></tbody></table>
+          </div></div>
+        </div>
+        <!-- Normal E-Services table -->
+        <div id="eservNormal">
+          <div class="card"><div class="tbl-wrap">
+            <table><thead><tr><th>Account #</th><th>Service</th><th>Amount</th><th>Currency</th><th>Details</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="eservBody"></tbody></table>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- SUPPORT -->
+      <div class="page" id="page-support">
+        <div class="page-hdr"><div><h1>Support Chats</h1><p>Live chat sessions with users</p></div><button class="btn btn-ghost btn-sm" onclick="loadSupport()">↻</button></div>
+        <div class="tabs">
+          <button class="tab-btn supportTabBtn active" onclick="switchSupportTab('open',this)">Open</button>
+          <button class="tab-btn supportTabBtn" onclick="switchSupportTab('replied',this)">Replied</button>
+          <button class="tab-btn supportTabBtn" onclick="switchSupportTab('closed',this)">Closed</button>
+        </div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr><th>User</th><th>Email</th><th>Phone</th><th>Last Message</th><th>Unread</th><th>Last Activity</th><th>Status</th><th></th></tr></thead>
+          <tbody id="supportBody"></tbody></table>
+        </div></div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="page" id="page-notifications">
+        <div class="page-hdr"><div><h1>Send Notifications</h1><p>Push notifications to users</p></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card"><div class="card-body">
+            <div id="notifAlert" class="alert"></div>
+            <div class="fg"><label>Title</label><input type="text" id="notifTitle" placeholder="Notification title"></div>
+            <div class="fg" style="margin-top:12px"><label>Body</label><textarea id="notifBody" rows="4" placeholder="Message…"></textarea></div>
+            <div class="fg" style="margin-top:12px"><label>Target</label>
+              <select id="notifTarget"><option value="all">All Users</option><option value="specific">Specific Account</option><option value="verified">Verified Users Only</option><option value="business">Business Users Only</option></select></div>
+            <div class="fg" id="notifAccRow" style="margin-top:12px;display:none">
+              <label>Account Number</label><input type="text" id="notifAcc" placeholder="Account #"></div>
+            <div style="margin-top:16px"><button class="btn btn-primary" onclick="sendNotification()">📢 Send Notification</button></div>
+          </div></div>
+          <div class="card"><div class="card-hdr"><h3>Recent Notifications</h3></div>
+            <div class="card-body" id="notifHistory"><div class="empty"><div>📢</div><p>No history yet</p></div></div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+      <!-- TRANSFER BETWEEN ACCOUNTS -->
+      <div class="page" id="page-transfer">
+        <div class="page-hdr">
+          <div><h1>💸 Transfer Between Accounts</h1><p>Move funds directly between SonPay accounts with full ledger recording on both sides</p></div>
+          <button class="btn btn-ghost btn-sm" onclick="loadTransferHistory()">↻ Refresh History</button>
+        </div>
+
+        <div class="transfer-layout">
+          <!-- Transfer Form -->
+          <div class="transfer-card">
+            <h3>📤 Transfer Details</h3>
+
+            <div class="fg">
+              <label>From Account # (Source)</label>
+              <input type="text" id="tfFromAcc" placeholder="Enter source account number" oninput="lookupTransferAccount('from')">
+              <div class="hint">Amount will be debited from this account</div>
+            </div>
+            <div id="tfFromPreview" class="account-preview">
+              <div class="acc-name" id="tfFromName">—</div>
+              <div class="acc-bal" id="tfFromBal">—</div>
+              <div class="acc-meta" id="tfFromMeta">—</div>
+            </div>
+
+            <div class="transfer-arrow" style="padding:12px 0">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+                <div style="width:2px;height:16px;background:var(--border2);border-radius:2px"></div>
+                <div class="arrow-btn">⬇</div>
+                <div style="width:2px;height:16px;background:var(--border2);border-radius:2px"></div>
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>To Account # (Destination)</label>
+              <input type="text" id="tfToAcc" placeholder="Enter destination account number" oninput="lookupTransferAccount('to')">
+              <div class="hint">Amount will be credited to this account</div>
+            </div>
+            <div id="tfToPreview" class="account-preview">
+              <div class="acc-name" id="tfToName">—</div>
+              <div class="acc-bal" id="tfToBal">—</div>
+              <div class="acc-meta" id="tfToMeta">—</div>
+            </div>
+
+            <div style="margin-top:16px" class="fg">
+              <label>Amount</label>
+              <input type="number" id="tfAmount" placeholder="0.00" min="0.01" step="0.01">
+            </div>
+
+            <div class="fg" style="margin-top:12px">
+              <label>Transfer description (shown to both users)</label>
+              <input type="text" id="tfDesc" placeholder="e.g. Balance settlement, Reward, Refund…">
+            </div>
+
+            <div style="background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12px;color:var(--text2)">
+              <strong style="color:var(--blue2)">📌 Note:</strong> This operation will be recorded in:
+              <ul style="margin:6px 0 0 16px;line-height:2">
+                <li>Source account transactions (debit)</li>
+                <li>Destination account transactions (credit)</li>
+                <li>Global platform transaction ledger</li>
+              </ul>
+            </div>
+
+            <div id="tfAlert" class="alert" style="margin-top:14px"></div>
+
+            <button class="btn btn-primary btn-full" style="margin-top:16px;padding:13px;font-size:14px" onclick="confirmTransfer()" id="tfBtn">
+              💸 Execute Transfer
+            </button>
+          </div>
+
+          <!-- Transfer History -->
+          <div>
+            <div class="transfer-card">
+              <h3>📋 Latest Admin Transfers</h3>
+              <div id="tfHistoryBody">
+                <div class="loading"><div class="spinner"></div>Loading…</div>
+              </div>
+            </div>
+
+            <div class="transfer-card" style="margin-top:16px">
+              <h3>📊 Transfer Statistics</h3>
+              <div id="tfStatsBody">
+                <div class="loading"><div class="spinner"></div>Loading…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HUB REGISTRATIONS -->
+      <div class="page" id="page-hubreqs">
+        <div class="page-hdr">
+          <div><h1>Hub Registrations</h1><p>Bank & Telecom account registration requests from Business Hub</p></div>
+          <button class="btn btn-ghost btn-sm" onclick="loadHubReqs()">↻ Refresh</button>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn hubReqTabBtn active" onclick="switchHubReqTab('pending',this)">Pending</button>
+          <button class="tab-btn hubReqTabBtn" onclick="switchHubReqTab('approved',this)">Approved</button>
+          <button class="tab-btn hubReqTabBtn" onclick="switchHubReqTab('rejected',this)">Rejected</button>
+          <button class="tab-btn hubReqTabBtn" onclick="switchHubReqTab('all',this)">All</button>
+        </div>
+        <div class="card"><div class="tbl-wrap">
+          <table><thead><tr>
+            <th>Provider Type</th><th>Institution</th><th>Country</th><th>Currency</th>
+            <th>Account Name</th><th>Account #</th><th>IBAN</th><th>SWIFT</th>
+            <th>Submitted By</th><th>Date</th><th>Status</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="hubReqBody"></tbody></table>
+        </div></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════ MODALS ═══════ -->
+
+<!-- USER DETAIL (wide, with tabs) -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal wide">
+    <div class="modal-hdr">
+      <h2 id="uModalTitle">User Details</h2>
+      <button class="x" onclick="closeModal('userModal')">×</button>
+    </div>
+    <div class="modal-body" style="padding:0">
+      <div class="tabs" style="margin:0;padding:0 22px;border-bottom:1px solid var(--border)">
+        <button class="tab-btn uTabBtn active" onclick="switchUTab('info',this)">Account Info</button>
+        <button class="tab-btn uTabBtn" onclick="switchUTab('txs',this)">Transactions</button>
+        <button class="tab-btn uTabBtn" onclick="switchUTab('kyc',this)">KYC</button>
+        <button class="tab-btn uTabBtn" onclick="switchUTab('loans',this)">Loans</button>
+        <button class="tab-btn uTabBtn" onclick="switchUTab('topup',this)">Top-Ups</button>
+        <button class="tab-btn uTabBtn" onclick="switchUTab('beneficiaries',this)">Beneficiaries</button>
+        <button class="tab-btn uTabBtn" onclick="switchUTab('splits',this)">Splits</button>
+      </div>
+
+      <div id="uTab-info" style="padding:20px 22px">
+        <div id="uFreezeWarning" class="freeze-banner" style="display:none">🧊 This account is currently <strong>FROZEN</strong></div>
+        <div class="detail-grid" id="uInfoGrid"></div>
+        <div id="uExtraInfo" style="margin-top:4px"></div>
+      </div>
+      <div id="uTab-txs" style="display:none;padding:20px 22px">
+        <div class="tbl-wrap">
+          <table><thead><tr><th>ID</th><th>Type</th><th>Amount</th><th>Counterpart</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="uTxBody"></tbody></table>
+        </div>
+      </div>
+      <div id="uTab-kyc" style="display:none;padding:20px 22px">
+        <div id="uKycBody"></div>
+      </div>
+      <div id="uTab-loans" style="display:none;padding:20px 22px">
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Amount</th><th>Type</th><th>Reason</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="uLoansBody"></tbody></table>
+        </div>
+      </div>
+      <div id="uTab-topup" style="display:none;padding:20px 22px">
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Amount</th><th>Method</th><th>TX Ref</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="uTopupBody"></tbody></table>
+        </div>
+      </div>
+      <div id="uTab-beneficiaries" style="display:none;padding:20px 22px">
+        <div id="uBeneficiariesBody"></div>
+      </div>
+      <div id="uTab-splits" style="display:none;padding:20px 22px">
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Role</th><th>Recipient</th><th>Total</th><th>Per Person</th><th>Paid</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="uSplitsBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('userModal')">Close</button>
+      <button class="btn btn-danger btn-sm" id="uFreezeBtn" onclick="toggleFreezeUser()">🧊 Freeze</button>
+      <button class="btn btn-ghost btn-sm" id="uEditBtn" onclick="openEditUser()">✏️ Edit</button>
+      <button class="btn btn-purple btn-sm" id="uChangeAccBtn" onclick="openChangeAccNum()">🔢 Change #</button>
+      <button class="btn btn-cyan btn-sm" id="uVerifyBtn" onclick="verifyUser()">✓ Verify</button>
+      <button class="btn btn-warning btn-sm" id="uDeductBtn" onclick="openDeductBalance()">− Deduct</button>
+      <button class="btn btn-primary btn-sm" id="uAddBalBtn" onclick="openAddBalance()">+ Add Balance</button>
+      <button class="btn btn-success btn-sm" id="uTransferBtn" onclick="openTransferFromUser()">💸 Transfer</button>
+      <button class="btn btn-ghost btn-sm" id="uNotifBtn" onclick="sendUserNotification()">📢 Notify</button>
+      <button class="btn btn-danger btn-sm" id="uDeleteBtn" onclick="deleteUser()" style="display:none">🗑 Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- BALANCE MODAL -->
+<div class="modal-overlay" id="balModal">
+  <div class="modal narrow">
+    <div class="modal-hdr"><h2 id="balTitle">Add Balance</h2><button class="x" onclick="closeModal('balModal')">×</button></div>
+    <div class="modal-body">
+      <div id="balAlert" class="alert"></div>
+      <input type="hidden" id="balOp" value="add">
+      <div class="info-box">
+        <strong id="balUserName"></strong> · <span class="mono" id="balUserAcc"></span><br>
+        <span style="color:var(--text3)">Balance: </span><strong class="mono" id="balUserBal"></strong>
+      </div>
+      <div class="fg"><label>Amount</label><input type="number" id="balAmount" placeholder="0.00" min="0.01" step="0.01"></div>
+      <div class="fg" style="margin-top:12px"><label>Description shown to user</label>
+        <input type="text" id="balDesc" placeholder="e.g. Reward, Refund…">
+        <div class="hint">This appears in the user's transaction history</div>
+      </div>
+      <div id="balDeductNote" style="display:none;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25);border-radius:var(--r);padding:10px 12px;font-size:11px;color:var(--orange);margin-top:8px">
+        Deducted amount will be credited to SonPay (account #1)
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('balModal')">Cancel</button>
+      <button class="btn btn-primary" id="balConfirmBtn" onclick="confirmBalance()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT USER -->
+<div class="modal-overlay" id="editUserModal">
+  <div class="modal narrow">
+    <div class="modal-hdr"><h2>Edit User</h2><button class="x" onclick="closeModal('editUserModal')">×</button></div>
+    <div class="modal-body">
+      <div id="editAlert" class="alert"></div>
+      <p id="editUserInfo" style="font-size:12px;color:var(--text2);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)"></p>
+      <div class="fg"><label>Display Name</label><input type="text" id="editName" placeholder="Full name"></div>
+      <div class="row2" style="margin-top:12px">
+        <div class="fg"><label>Currency</label>
+          <select id="editCurrency">
+            <option>USD</option><option>EUR</option><option>GBP</option><option>SAR</option>
+            <option>AED</option><option>OMR</option><option>KWD</option><option>BHD</option>
+            <option>QAR</option><option>TRY</option><option>EGP</option><option>JOD</option>
+          </select>
+        </div>
+        <div class="fg"><label>Account Type</label>
+          <select id="editType">
+            <option value="">Personal</option>
+            <option value="business">Business</option>
+            <option value="ORG">ORG</option>
+            <option value="Bank">Bank</option>
+            <option value="TS">Telecom Services</option>
+            <option value="Platform">Platform</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg" style="margin-top:12px"><label>Phone</label><input type="text" id="editPhone" placeholder="+968 XXXXXXXX"></div>
+      <div class="fg" style="margin-top:12px"><label>Country</label><input type="text" id="editCountry" placeholder="e.g. Oman"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('editUserModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEditUser()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHANGE ACCOUNT # -->
+<div class="modal-overlay" id="changeAccModal">
+  <div class="modal narrow">
+    <div class="modal-hdr"><h2>Change Account Number</h2><button class="x" onclick="closeModal('changeAccModal')">×</button></div>
+    <div class="modal-body">
+      <div id="changeAccAlert" class="alert"></div>
+      <div class="info-box">Current: <strong class="mono" id="changeAccCurrent">—</strong></div>
+      <div class="fg"><label>New Account Number</label>
+        <input type="text" id="changeAccNew" placeholder="Enter new account number">
+        <div class="hint">Must be unique · Cannot be 0 or 1</div>
+      </div>
+      <div class="fg" style="margin-top:12px"><label>Reason (internal)</label>
+        <input type="text" id="changeAccReason" placeholder="Optional reason…">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('changeAccModal')">Cancel</button>
+      <button class="btn btn-purple" onclick="confirmChangeAccNum()">Change</button>
+    </div>
+  </div>
+</div>
+
+<!-- FREEZE USER MODAL -->
+<div class="modal-overlay" id="freezeModal">
+  <div class="modal narrow">
+    <div class="modal-hdr"><h2 id="freezeTitle">Suspend / Ban Account</h2><button class="x" onclick="closeModal('freezeModal')">×</button></div>
+    <div class="modal-body">
+      <div id="freezeAlert" class="alert"></div>
+      <div class="info-box">
+        <strong id="freezeUserName"></strong> · <span class="mono" id="freezeUserAcc"></span>
+      </div>
+      <div class="fg"><label>Reason</label>
+        <select id="freezeStatus"><option value="suspended">Suspend (temporary)</option><option value="banned">Ban</option></select>
+        <textarea id="freezeReason" rows="3" style="margin-top:8px" placeholder="Message shown to the user (optional — empty uses the default message)"></textarea>
+        <div class="hint">This is for internal records only</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('freezeModal')">Cancel</button>
+      <button class="btn btn-danger" id="freezeConfirmBtn" onclick="confirmFreezeUser()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- TX DETAIL -->
+<div class="modal-overlay" id="txModal">
+  <div class="modal">
+    <div class="modal-hdr"><h2>Transaction Details</h2><button class="x" onclick="closeModal('txModal')">×</button></div>
+    <div class="modal-body" id="txModalBody"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('txModal')">Close</button></div>
+  </div>
+</div>
+
+<!-- SPLIT DETAIL -->
+<div class="modal-overlay" id="splitModal">
+  <div class="modal">
+    <div class="modal-hdr"><h2>Split Payment Details</h2><button class="x" onclick="closeModal('splitModal')">×</button></div>
+    <div class="modal-body" id="splitModalBody"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('splitModal')">Close</button></div>
+  </div>
+</div>
+
+<!-- PAYMENT REQUEST DETAIL -->
+<div class="modal-overlay" id="payReqModal">
+  <div class="modal narrow">
+    <div class="modal-hdr"><h2>Payment Request Details</h2><button class="x" onclick="closeModal('payReqModal')">×</button></div>
+    <div class="modal-body" id="payReqModalBody"></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('payReqModal')">Close</button></div>
+  </div>
+</div>
+
+<!-- SUPPORT CHAT -->
+<div class="modal-overlay" id="supportModal">
+  <div class="modal wide">
+    <div class="modal-hdr">
+      <div>
+        <h2 id="chatModalTitle">Support Chat</h2>
+        <div id="chatModalSub" style="font-size:11px;color:var(--text3);margin-top:2px"></div>
+      </div>
+      <button class="x" onclick="closeModal('supportModal')">×</button>
+    </div>
+    <div class="modal-body" style="padding:0;display:flex;flex-direction:column;height:520px">
+      <!-- messages area -->
+      <div id="chatMessages" style="flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:10px"></div>
+      <!-- reply input -->
+      <div style="padding:12px 20px;border-top:1px solid var(--border);background:var(--surf)">
+        <div style="display:flex;gap:8px;align-items:flex-end">
+          <textarea id="chatReplyInput" rows="2" placeholder="Type reply as SonPay Support…"
+            style="flex:1;background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);
+            padding:10px 13px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;
+            resize:none;transition:border-color .15s"
+            onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'"
+            onkeydown="if(event.ctrlKey&&event.key==='Enter')sendChatReply()"></textarea>
+          <button class="btn btn-primary btn-sm" onclick="sendChatReply()" style="height:40px">Send</button>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-top:4px">Ctrl+Enter to send</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('supportModal')">Close</button>
+      <button class="btn btn-danger btn-sm" id="chatCloseBtn" onclick="closeSupportChat()">Close Chat</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD SUPERVISOR -->
+
+
+<!-- EDIT SUPERVISOR -->
+
+
+
+<!-- HUB REQ DETAIL -->
+<div class="modal-overlay" id="hubReqModal">
+  <div class="modal">
+    <div class="modal-hdr"><h2>Registration Request Details</h2><button class="x" onclick="closeModal('hubReqModal')">×</button></div>
+    <div class="modal-body" id="hubReqModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('hubReqModal')">Close</button>
+      <button class="btn btn-danger btn-sm" id="hubReqRejectBtn" onclick="rejectHubReq()">✗ Reject</button>
+      <button class="btn btn-success btn-sm" id="hubReqApproveBtn" onclick="approveHubReq()">✓ Approve</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- CREATE USER MODAL -->
+
+
+<!-- TRANSFER MODAL (from user view) -->
+<div class="modal-overlay" id="transferModal">
+  <div class="modal narrow">
+    <div class="modal-hdr"><h2>💸 Transfer from User Account</h2><button class="x" onclick="closeModal('transferModal')">×</button></div>
+    <div class="modal-body">
+      <div id="transferAlert" class="alert"></div>
+      <div class="info-box" id="transferFromInfo" style="background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.2)">
+        <strong>From: </strong><span id="tfModalFromName">—</span> · <span class="mono" id="tfModalFromAcc">—</span><br>
+        <span style="color:var(--text3)">Balance: </span><strong class="mono" id="tfModalFromBal">—</strong>
+      </div>
+      <div class="fg" style="margin-top:14px"><label>To Account # (Destination)</label>
+        <input type="text" id="tfModalToAcc" placeholder="Target account number" oninput="lookupModalToAccount()">
+        <div class="hint">Enter account number to search</div>
+      </div>
+      <div id="tfModalToPreview" class="account-preview">
+        <div class="acc-name" id="tfModalToName">—</div>
+        <div class="acc-bal" id="tfModalToBal">—</div>
+        <div class="acc-meta" id="tfModalToMeta">—</div>
+      </div>
+      <div class="fg" style="margin-top:12px"><label>Amount</label>
+        <input type="number" id="tfModalAmount" placeholder="0.00" min="0.01" step="0.01">
+      </div>
+      <div class="fg" style="margin-top:10px"><label>Description</label>
+        <input type="text" id="tfModalDesc" placeholder="Transfer reason…">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('transferModal')">Cancel</button>
+      <button class="btn btn-primary" id="tfModalBtn" onclick="confirmModalTransfer()">💸 Execute Transfer</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+
+<!-- Shown only if the JS modules fail to load (they override doLogin/doLogout) -->
+<script>
+  function __cpFail(){
+    var b=document.getElementById("loginErr");
+    if(b){b.textContent="Could not load the panel scripts. Check your connection and open this page over https:// (or a local server), not from a file or an embedded preview.";b.className="alert alert-danger show";}
+  }
+  window.doLogin=__cpFail; window.doLogout=__cpFail;
+</script>
+<!-- Order matters: app.js sets window.__cp, the others build on it. -->
+<script src="theme.js" defer></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="admins.js"></script>
+<script type="module" src="entities.js"></script>
+</body>
+</html>

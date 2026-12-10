@@ -1,0 +1,782 @@
+{
+ "company": {
+  "name": "Son LLC",
+  "tagline": "Practical Solutions for Everyday Needs",
+  "blurb": "We create tools and services that make work simpler and faster.",
+  "year": 2026
+ },
+ "brands": [
+  {
+   "slug": "SonPay",
+   "name": "SonPay",
+   "tm": true,
+   "kind": "platform",
+   "icon": "fa-wallet",
+   "c1": "#2563eb",
+   "c2": "#10b981",
+   "mono": "Pa",
+   "tagline": "Financial Platform",
+   "short": "A comprehensive payment system for transfers, billing, and digital finance.",
+   "badges": [
+    "Transfers",
+    "Bill Payments",
+    "Virtual Visa Card",
+    "Crypto"
+   ],
+   "status": "live",
+   "androidUrl": "/Download/SonPay.apk",
+   "iosUrl": "",
+   "page": "/SonPay/",
+   "services": [
+    {
+     "title": "Local & international transfers",
+     "short": "Send money at home or abroad from one place.",
+     "icon": "fa-paper-plane",
+     "detail": "Move money between accounts locally or internationally, with the transfer details confirmed before you send."
+    },
+    {
+     "title": "Bill payments",
+     "short": "Electricity, water, internet and more.",
+     "icon": "fa-file-invoice",
+     "detail": "Pay everyday utility bills such as electricity, water and internet directly from your wallet."
+    },
+    {
+     "title": "Virtual Visa card",
+     "short": "A virtual card for digital payments.",
+     "icon": "fa-credit-card",
+     "detail": "A virtual Visa card that lives inside the app for online and digital payments."
+    },
+    {
+     "title": "Financial analytics",
+     "short": "See where your money goes.",
+     "icon": "fa-chart-pie",
+     "detail": "Insights into your spending and activity so you can understand and plan your finances."
+    },
+    {
+     "title": "Family wallets & shared expenses",
+     "short": "Share costs with the people you trust.",
+     "icon": "fa-people-roof",
+     "detail": "Family wallets and shared expenses make it easy to manage money together."
+    },
+    {
+     "title": "Pay Later (30 days)",
+     "short": "Buy now and settle within 30 days.",
+     "icon": "fa-calendar-check",
+     "detail": "A 30-day Pay Later option that lets you settle a purchase after the fact."
+    },
+    {
+     "title": "Crypto support",
+     "short": "Bring digital assets into your wallet.",
+     "icon": "fa-coins",
+     "detail": "Support for crypto so digital assets can sit alongside everyday money."
+    },
+    {
+     "title": "Voice commands & offline features",
+     "short": "Hands-free use, even without a connection.",
+     "icon": "fa-microphone",
+     "detail": "Voice commands for hands-free actions and offline features for when the network is not available."
+    }
+   ]
+  },
+  {
+   "slug": "SonGrowth",
+   "name": "SonGrowth",
+   "tm": true,
+   "kind": "platform",
+   "icon": "fa-chart-line",
+   "c1": "#059669",
+   "c2": "#65a30d",
+   "mono": "Gr",
+   "tagline": "Investment Platform",
+   "short": "Startup funding and investment ecosystem.",
+   "badges": [
+    "Verified Startups",
+    "Profit Sharing",
+    "AI Analytics",
+    "Crowdfunding"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonGrowth/",
+   "services": [
+    {
+     "title": "Verified startup opportunities",
+     "short": "Back startups that have been checked.",
+     "icon": "fa-circle-check",
+     "detail": "Browse startup opportunities that have been verified, so you know who you are backing."
+    },
+    {
+     "title": "Profit-sharing investment",
+     "short": "Share in the upside with the founders.",
+     "icon": "fa-hand-holding-dollar",
+     "detail": "Invest through profit-sharing, where returns are tied to how the business performs."
+    },
+    {
+     "title": "Educational simulations",
+     "short": "Practice before you put money in.",
+     "icon": "fa-graduation-cap",
+     "detail": "Learn how investing works with simulations before committing real funds."
+    },
+    {
+     "title": "AI analytics",
+     "short": "Data-driven insight on opportunities.",
+     "icon": "fa-brain",
+     "detail": "AI-powered analytics that help you read and compare opportunities."
+    },
+    {
+     "title": "Integrated stock tools",
+     "short": "Stock tools in the same place.",
+     "icon": "fa-chart-column",
+     "detail": "Stock tools built into the platform, alongside startup investing."
+    },
+    {
+     "title": "Crowdfunding support",
+     "short": "Raise funds from many backers.",
+     "icon": "fa-users-viewfinder",
+     "detail": "Support for crowdfunding so founders can raise capital from a community."
+    }
+   ]
+  },
+  {
+   "slug": "SonAI",
+   "name": "SonAI",
+   "tm": true,
+   "kind": "platform",
+   "icon": "fa-microchip",
+   "c1": "#7c3aed",
+   "c2": "#06b6d4",
+   "mono": "AI",
+   "tagline": "Artificial Intelligence Platform",
+   "short": "Smart automation and AI services.",
+   "badges": [
+    "Automation",
+    "Personal Assistant",
+    "Predictions",
+    "Custom Models"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonAI/",
+   "services": [
+    {
+     "title": "Business automation",
+     "short": "Automate repetitive work.",
+     "icon": "fa-gears",
+     "detail": "Automate repetitive business tasks so teams can spend time on what matters."
+    },
+    {
+     "title": "Personal assistant",
+     "short": "Help with everyday tasks.",
+     "icon": "fa-user-astronaut",
+     "detail": "A personal assistant for day-to-day questions and tasks."
+    },
+    {
+     "title": "Prediction systems",
+     "short": "Forecast what is likely to happen.",
+     "icon": "fa-binoculars",
+     "detail": "Prediction systems that turn data into forecasts you can act on."
+    },
+    {
+     "title": "Content generation",
+     "short": "Create text and media faster.",
+     "icon": "fa-wand-magic-sparkles",
+     "detail": "Generate content quickly, from first drafts to finished pieces."
+    },
+    {
+     "title": "Health assistant",
+     "short": "Guidance on health questions.",
+     "icon": "fa-heart-pulse",
+     "detail": "An AI health assistant for everyday health questions and guidance."
+    },
+    {
+     "title": "Custom AI models",
+     "short": "Models built around your needs.",
+     "icon": "fa-sliders",
+     "detail": "Custom AI models tailored to a specific business or use case."
+    }
+   ]
+  },
+  {
+   "slug": "SonData",
+   "name": "SonData",
+   "tm": true,
+   "kind": "platform",
+   "icon": "fa-database",
+   "c1": "#0891b2",
+   "c2": "#2563eb",
+   "mono": "Da",
+   "tagline": "Data Management Platform",
+   "short": "Secure cloud data infrastructure.",
+   "badges": [
+    "Encrypted Storage",
+    "Customer Analytics",
+    "Behavioral Insights",
+    "Security Alerts"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonData/",
+   "services": [
+    {
+     "title": "Encrypted storage",
+     "short": "Your data, protected at rest.",
+     "icon": "fa-lock",
+     "detail": "Store data in the cloud with encryption to keep it protected."
+    },
+    {
+     "title": "Customer analytics",
+     "short": "Understand your customers.",
+     "icon": "fa-users-gear",
+     "detail": "Analytics that show who your customers are and how they engage."
+    },
+    {
+     "title": "Behavioral insights",
+     "short": "See patterns in how people use things.",
+     "icon": "fa-fingerprint",
+     "detail": "Behavioral insights that reveal usage patterns and trends."
+    },
+    {
+     "title": "Security alerts",
+     "short": "Know when something looks wrong.",
+     "icon": "fa-bell",
+     "detail": "Security alerts that flag unusual activity so you can respond quickly."
+    }
+   ]
+  },
+  {
+   "slug": "SonHealth",
+   "name": "SonHealth",
+   "tm": true,
+   "kind": "platform",
+   "icon": "fa-heart-pulse",
+   "c1": "#e11d48",
+   "c2": "#14b8a6",
+   "mono": "He",
+   "tagline": "Digital Health Platform",
+   "short": "AI-powered health ecosystem.",
+   "badges": [
+    "Remote Consultations",
+    "Health Analytics",
+    "Nutrition Plans",
+    "Symptom Checker"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonHealth/",
+   "services": [
+    {
+     "title": "Remote consultations",
+     "short": "Talk to care providers from anywhere.",
+     "icon": "fa-video",
+     "detail": "Consult with care providers remotely, without needing to travel."
+    },
+    {
+     "title": "Health analytics",
+     "short": "Track and understand your health data.",
+     "icon": "fa-chart-line",
+     "detail": "Analytics that turn your health data into something you can read and act on."
+    },
+    {
+     "title": "Nutrition plans",
+     "short": "Eating plans built around you.",
+     "icon": "fa-apple-whole",
+     "detail": "Nutrition plans to support your health goals."
+    },
+    {
+     "title": "Activity rewards",
+     "short": "Get rewarded for staying active.",
+     "icon": "fa-person-running",
+     "detail": "Rewards that encourage you to stay active."
+    },
+    {
+     "title": "Symptom checker",
+     "short": "A first look at what symptoms might mean.",
+     "icon": "fa-stethoscope",
+     "detail": "A symptom checker for a first look at your symptoms. It supports, and does not replace, professional medical advice."
+    }
+   ]
+  },
+  {
+   "slug": "SonLearn",
+   "name": "SonLearn",
+   "tm": true,
+   "kind": "platform",
+   "icon": "fa-graduation-cap",
+   "c1": "#f59e0b",
+   "c2": "#ea580c",
+   "mono": "Le",
+   "tagline": "Smart Education Platform",
+   "short": "Interactive learning system.",
+   "badges": [
+    "Learning Paths",
+    "Courses & Challenges",
+    "Analytics",
+    "AR Learning"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonLearn/",
+   "services": [
+    {
+     "title": "Personalized learning paths",
+     "short": "A route that fits how you learn.",
+     "icon": "fa-route",
+     "detail": "Learning paths that adapt to the learner instead of one-size-fits-all lessons."
+    },
+    {
+     "title": "Courses & challenges",
+     "short": "Learn by doing.",
+     "icon": "fa-trophy",
+     "detail": "Courses and challenges that make learning active and measurable."
+    },
+    {
+     "title": "Performance analytics",
+     "short": "See progress clearly.",
+     "icon": "fa-chart-simple",
+     "detail": "Performance analytics that show progress and where to focus next."
+    },
+    {
+     "title": "AR learning experiences",
+     "short": "Learning you can see and touch.",
+     "icon": "fa-vr-cardboard",
+     "detail": "Augmented-reality experiences that bring subjects to life."
+    }
+   ]
+  },
+  {
+   "slug": "SonMarket",
+   "name": "SonMarket",
+   "tm": true,
+   "kind": "platform",
+   "icon": "fa-bag-shopping",
+   "c1": "#f97316",
+   "c2": "#db2777",
+   "mono": "Ma",
+   "tagline": "Digital Marketplace",
+   "short": "Smart e-commerce ecosystem.",
+   "badges": [
+    "Verified Reviews",
+    "3D Shopping",
+    "Installments",
+    "Auctions"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonMarket/",
+   "services": [
+    {
+     "title": "Verified reviews",
+     "short": "Reviews you can trust.",
+     "icon": "fa-star",
+     "detail": "Reviews that are verified, so ratings reflect real experiences."
+    },
+    {
+     "title": "3D shopping",
+     "short": "See products from every angle.",
+     "icon": "fa-cube",
+     "detail": "3D shopping lets you look at products closely before you buy."
+    },
+    {
+     "title": "Installments",
+     "short": "Spread the cost over time.",
+     "icon": "fa-money-bill-wave",
+     "detail": "Installment options to spread the cost of a purchase."
+    },
+    {
+     "title": "Auctions",
+     "short": "Bid on what you want.",
+     "icon": "fa-gavel",
+     "detail": "Auctions where buyers bid on items."
+    },
+    {
+     "title": "Small business support",
+     "short": "A place for small sellers to grow.",
+     "icon": "fa-shop",
+     "detail": "Support for small businesses that want to sell online."
+    }
+   ]
+  },
+  {
+   "slug": "SonLink",
+   "name": "SonLink",
+   "tm": true,
+   "kind": "platform",
+   "icon": "fa-link",
+   "c1": "#0ea5e9",
+   "c2": "#4f46e5",
+   "mono": "Li",
+   "tagline": "Communication Platform",
+   "short": "Unified communication system.",
+   "badges": [
+    "Team Management",
+    "Global Communication",
+    "Translation",
+    "Emergency Contacts"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonLink/",
+   "services": [
+    {
+     "title": "Team management",
+     "short": "Keep teams organised.",
+     "icon": "fa-people-group",
+     "detail": "Tools for managing teams and keeping everyone aligned."
+    },
+    {
+     "title": "Global communication",
+     "short": "Reach people anywhere.",
+     "icon": "fa-earth-americas",
+     "detail": "Communicate with people across the world from a single system."
+    },
+    {
+     "title": "Translation tools",
+     "short": "Talk across languages.",
+     "icon": "fa-language",
+     "detail": "Translation tools that help people understand each other across languages."
+    },
+    {
+     "title": "Emergency smart contact system",
+     "short": "Reach the right people fast.",
+     "icon": "fa-truck-medical",
+     "detail": "A smart emergency contact system to reach the right people quickly."
+    }
+   ]
+  },
+  {
+   "slug": "SonBotics",
+   "name": "SonBotics",
+   "tm": false,
+   "kind": "subsidiary",
+   "icon": "fa-robot",
+   "c1": "#475569",
+   "c2": "#f97316",
+   "mono": "Bo",
+   "tagline": "Robotics & Automation",
+   "short": "Industrial and service robotics solutions.",
+   "badges": [
+    "Industrial robotics",
+    "Service robotics",
+    "Automation"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonBotics/",
+   "services": [
+    {
+     "title": "Industrial robotics",
+     "short": "Robots for industrial work.",
+     "icon": "fa-industry",
+     "detail": "Robotics solutions designed for industrial environments."
+    },
+    {
+     "title": "Service robotics",
+     "short": "Robots that help people.",
+     "icon": "fa-hand-holding-heart",
+     "detail": "Robotics solutions designed to provide services."
+    },
+    {
+     "title": "Automation",
+     "short": "Automation that fits the job.",
+     "icon": "fa-gears",
+     "detail": "Automation solutions that connect robotics to real workflows."
+    }
+   ]
+  },
+  {
+   "slug": "SonTel",
+   "name": "SonTel",
+   "tm": false,
+   "kind": "subsidiary",
+   "icon": "fa-tower-cell",
+   "c1": "#2563eb",
+   "c2": "#06b6d4",
+   "mono": "Te",
+   "tagline": "Telecom & IoT Infrastructure",
+   "short": "Smart connectivity and IoT networks.",
+   "badges": [
+    "Smart connectivity",
+    "IoT networks",
+    "Telecom infrastructure"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonTel/",
+   "services": [
+    {
+     "title": "Smart connectivity",
+     "short": "Reliable connections.",
+     "icon": "fa-signal",
+     "detail": "Smart connectivity solutions for people and devices."
+    },
+    {
+     "title": "IoT networks",
+     "short": "Devices that talk to each other.",
+     "icon": "fa-network-wired",
+     "detail": "IoT networks that link devices together."
+    },
+    {
+     "title": "Telecom infrastructure",
+     "short": "The backbone underneath.",
+     "icon": "fa-tower-broadcast",
+     "detail": "Telecom infrastructure that supports connectivity."
+    }
+   ]
+  },
+  {
+   "slug": "SonLabs",
+   "name": "SonLabs",
+   "tm": false,
+   "kind": "subsidiary",
+   "icon": "fa-flask",
+   "c1": "#7c3aed",
+   "c2": "#db2777",
+   "mono": "La",
+   "tagline": "R&D Incubator",
+   "short": "Innovation and prototype development.",
+   "badges": [
+    "Research & development",
+    "Innovation",
+    "Prototype development"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonLabs/",
+   "services": [
+    {
+     "title": "Research & development",
+     "short": "Where new ideas start.",
+     "icon": "fa-microscope",
+     "detail": "An R&D incubator exploring new ideas."
+    },
+    {
+     "title": "Innovation",
+     "short": "Turning ideas into direction.",
+     "icon": "fa-lightbulb",
+     "detail": "Innovation work that shapes what Son LLC builds next."
+    },
+    {
+     "title": "Prototype development",
+     "short": "From concept to working model.",
+     "icon": "fa-screwdriver-wrench",
+     "detail": "Prototype development to test ideas in practice."
+    }
+   ]
+  },
+  {
+   "slug": "SonSecure",
+   "name": "SonSecure",
+   "tm": false,
+   "kind": "subsidiary",
+   "icon": "fa-shield-halved",
+   "c1": "#dc2626",
+   "c2": "#334155",
+   "mono": "Se",
+   "tagline": "Cybersecurity",
+   "short": "Protection systems and encryption.",
+   "badges": [
+    "Protection systems",
+    "Encryption",
+    "Cybersecurity"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonSecure/",
+   "services": [
+    {
+     "title": "Protection systems",
+     "short": "Defence for digital assets.",
+     "icon": "fa-shield-virus",
+     "detail": "Protection systems that guard against cyber threats."
+    },
+    {
+     "title": "Encryption",
+     "short": "Keep data unreadable to others.",
+     "icon": "fa-key",
+     "detail": "Encryption that protects data and communication."
+    },
+    {
+     "title": "Cybersecurity",
+     "short": "Security as a discipline.",
+     "icon": "fa-user-shield",
+     "detail": "Cybersecurity expertise across the Son LLC ecosystem."
+    }
+   ]
+  },
+  {
+   "slug": "SonBioTech",
+   "name": "SonBioTech",
+   "tm": false,
+   "kind": "subsidiary",
+   "icon": "fa-dna",
+   "c1": "#059669",
+   "c2": "#14b8a6",
+   "mono": "Bi",
+   "tagline": "Health Innovation",
+   "short": "Wearables and AI medical research.",
+   "badges": [
+    "Wearables",
+    "AI medical research",
+    "Health innovation"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonBioTech/",
+   "services": [
+    {
+     "title": "Wearables",
+     "short": "Devices you wear.",
+     "icon": "fa-stopwatch",
+     "detail": "Wearable devices for health and wellbeing."
+    },
+    {
+     "title": "AI medical research",
+     "short": "Research powered by AI.",
+     "icon": "fa-brain",
+     "detail": "Medical research supported by artificial intelligence."
+    },
+    {
+     "title": "Health innovation",
+     "short": "New approaches to health.",
+     "icon": "fa-heart-pulse",
+     "detail": "Innovation focused on improving health outcomes."
+    }
+   ]
+  },
+  {
+   "slug": "SonStudios",
+   "name": "SonStudios",
+   "tm": false,
+   "kind": "subsidiary",
+   "icon": "fa-clapperboard",
+   "c1": "#db2777",
+   "c2": "#7c3aed",
+   "mono": "St",
+   "tagline": "Media & Entertainment",
+   "short": "Games, VR, AR, and digital content.",
+   "badges": [
+    "Games",
+    "VR & AR",
+    "Digital content"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonStudios/",
+   "services": [
+    {
+     "title": "Games",
+     "short": "Games to play.",
+     "icon": "fa-gamepad",
+     "detail": "Game development and publishing."
+    },
+    {
+     "title": "VR & AR",
+     "short": "Immersive experiences.",
+     "icon": "fa-vr-cardboard",
+     "detail": "Virtual and augmented reality experiences."
+    },
+    {
+     "title": "Digital content",
+     "short": "Content for every screen.",
+     "icon": "fa-photo-film",
+     "detail": "Digital content, from short pieces to full productions."
+    }
+   ]
+  },
+  {
+   "slug": "SonCloud",
+   "name": "SonCloud",
+   "tm": false,
+   "kind": "subsidiary",
+   "icon": "fa-cloud",
+   "c1": "#0ea5e9",
+   "c2": "#2563eb",
+   "mono": "Cl",
+   "tagline": "Cloud Infrastructure",
+   "short": "AI computing and storage backbone.",
+   "badges": [
+    "AI computing",
+    "Storage",
+    "Cloud infrastructure"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonCloud/",
+   "services": [
+    {
+     "title": "AI computing",
+     "short": "Power for AI workloads.",
+     "icon": "fa-server",
+     "detail": "Computing infrastructure built for AI workloads."
+    },
+    {
+     "title": "Storage",
+     "short": "Room for your data.",
+     "icon": "fa-hard-drive",
+     "detail": "Storage infrastructure that holds data at scale."
+    },
+    {
+     "title": "Cloud infrastructure",
+     "short": "The backbone for Son platforms.",
+     "icon": "fa-cloud",
+     "detail": "The cloud foundation that supports Son LLC platforms."
+    }
+   ]
+  },
+  {
+   "slug": "SonLogix",
+   "name": "SonLogix",
+   "tm": false,
+   "kind": "subsidiary",
+   "icon": "fa-truck-fast",
+   "c1": "#d97706",
+   "c2": "#ea580c",
+   "mono": "Lo",
+   "tagline": "Smart Logistics",
+   "short": "AI-powered delivery and supply chain systems.",
+   "badges": [
+    "AI-powered delivery",
+    "Supply chain systems",
+    "Smart logistics"
+   ],
+   "status": "coming_soon",
+   "androidUrl": "",
+   "iosUrl": "",
+   "page": "/SonLogix/",
+   "services": [
+    {
+     "title": "AI-powered delivery",
+     "short": "Smarter routes and timing.",
+     "icon": "fa-route",
+     "detail": "Delivery systems powered by AI."
+    },
+    {
+     "title": "Supply chain systems",
+     "short": "Visibility from source to door.",
+     "icon": "fa-boxes-stacked",
+     "detail": "Supply chain systems that connect each step."
+    },
+    {
+     "title": "Smart logistics",
+     "short": "Logistics that adapt.",
+     "icon": "fa-truck-fast",
+     "detail": "Logistics solutions that respond to real-world conditions."
+    }
+   ]
+  }
+ ]
+}
