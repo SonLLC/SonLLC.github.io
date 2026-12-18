@@ -1,0 +1,77 @@
+name: Deploy site (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The repository root is the GitHub Pages document root.
+      - name: Verify site root
+        run: |
+          if [ ! -f index.html ]; then
+            echo "::error::index.html must be in the repository root. Do not upload the enclosing project folder."
+            exit 1
+          fi
+
+      # يُنشئ firebase-config.js من السر FIREBASE_CONFIG (JSON كامل) وقت البناء.
+      - name: Generate firebase-config.js from secret
+        env:
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+        run: |
+          if [ -z "$FIREBASE_CONFIG" ]; then
+            echo "::error::Secret FIREBASE_CONFIG is not set."
+            exit 1
+          fi
+          node -e '
+            const cfg = process.env.FIREBASE_CONFIG;
+            let obj;
+            try { obj = JSON.parse(cfg); }
+            catch (e) { console.error("::error::FIREBASE_CONFIG is not valid JSON."); process.exit(1); }
+            const required = ["apiKey","authDomain","projectId","appId"];
+            const missing = required.filter(k => !obj[k]);
+            if (missing.length) {
+              console.error("::error::FIREBASE_CONFIG missing required keys: " + missing.join(", "));
+              process.exit(1);
+            }
+            const fs = require("fs");
+            const out = "// AUTO-GENERATED at build time from GitHub secret FIREBASE_CONFIG. Do not commit.\n" +
+                        "export const firebaseConfig = " + JSON.stringify(obj, null, 2) + ";\n";
+            fs.writeFileSync("firebase-config.js", out);
+            console.log("Generated firebase-config.js for project " + obj.projectId);
+          '
+
+      - name: Syntax-check scripts
+        run: |
+          for f in CP/*.js firebase-config.js assets/site.js; do
+            [ -f "$f" ] || continue
+            cp "$f" "$RUNNER_TEMP/c.mjs" && node --check "$RUNNER_TEMP/c.mjs" || { echo "::error::syntax error in $f"; exit 1; }
+          done
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
