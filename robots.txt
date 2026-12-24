@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /CP/
+
+Sitemap: https://sonllc.github.io/sitemap.xml
